@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  engine:
+    build: ./engine
+    ports:
+      - "8000:8000"
+
+  simulator:
+    build: ./simulator
+    depends_on:
+      - engine
+
+  dashboard:
+    build: ./dashboard
+    ports:
+      - "3000:3000"
+    depends_on:
+      - engine
